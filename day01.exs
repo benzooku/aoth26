@@ -1,10 +1,12 @@
-input = "inputs/aoc1.txt"
+{:ok, input} = :file.read_file("/dev/stdin")
 
 numbers =
   input
-  |> File.read!()
-  |> String.split("\n", trim: true)
-  |> Enum.map(&String.to_integer/1)
+  |> :binary.split("\n", [:global])
+  |> Enum.reduce(%{}, fn
+    "", acc -> acc
+    line, acc -> Map.update(acc, :erlang.binary_to_integer(line), 1, &1 + 1)
+  end)
 
 solution =
   numbers
